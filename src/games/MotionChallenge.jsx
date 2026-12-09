@@ -152,7 +152,7 @@ export default function MotionChallenge() {
                 disabled={isObs || session.feedback !== null}
                 className={`h-13 w-13 sm:h-15 sm:w-15 rounded-xl border flex items-center justify-center transition ${
                   isObs
-                    ? 'bg-slate-800 border-slate-700 cursor-not-allowed text-slate-400 font-bold text-lg'
+                    ? 'bg-amber-900/90 border-amber-700 cursor-not-allowed text-amber-200 font-extrabold text-xl shadow-inner'
                     : isSelected
                     ? 'ring-2 ring-cyan-400 border-cyan-400 bg-white/10'
                     : 'bg-white/5 border-white/10 hover:border-cyan-400/40'
