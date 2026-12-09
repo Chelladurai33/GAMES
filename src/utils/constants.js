@@ -161,6 +161,22 @@ export const ACHIEVEMENTS = [
   },
 ];
 
+export const SCORE_BADGES = [
+  { minScore: 10000, title: 'Mythic Legend', color: 'text-rose-300 bg-rose-500/20 border-rose-400/40' },
+  { minScore: 5000, title: 'Diamond Grandmaster', color: 'text-cyan-300 bg-cyan-500/20 border-cyan-400/40' },
+  { minScore: 2000, title: 'Platinum Master', color: 'text-purple-300 bg-purple-500/20 border-purple-400/40' },
+  { minScore: 1000, title: 'Gold Tactician', color: 'text-amber-300 bg-amber-500/20 border-amber-400/40' },
+  { minScore: 500, title: 'Silver Strategist', color: 'text-slate-200 bg-slate-400/20 border-slate-300/40' },
+  { minScore: 100, title: 'Bronze Challenger', color: 'text-orange-300 bg-orange-500/20 border-orange-400/40' },
+];
+
+export function getScoreBadge(totalScore) {
+  for (const badge of SCORE_BADGES) {
+    if (totalScore >= badge.minScore) return badge;
+  }
+  return { minScore: 0, title: 'Rookie', color: 'text-slate-400 bg-white/5 border-white/15' };
+}
+
 export function getPerformanceLevel(overallAccuracy, totalGames) {
   if (totalGames === 0) return 'Rookie';
   if (overallAccuracy >= 85 && totalGames >= 8) return 'Grandmaster';

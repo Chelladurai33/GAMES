@@ -8,6 +8,7 @@ const DEFAULT_STATE = {
   settings: {
     soundEnabled: true,
     adaptiveMode: true,
+    adaptiveStep: 5,
     startingDifficulty: 'Easy',
     timerEnabled: true,
   },

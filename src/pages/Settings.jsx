@@ -68,7 +68,7 @@ export default function Settings() {
           <div>
             <div className="text-sm font-medium text-white">Adaptive Difficulty (Recommended)</div>
             <div className="text-xs text-slate-400">
-              Automatically adjust difficulty every 5 questions based on accuracy
+              Automatically adjust difficulty every {appState.settings.adaptiveStep || 5} questions based on accuracy
             </div>
           </div>
           <input
@@ -78,6 +78,28 @@ export default function Settings() {
             className="h-4 w-4 accent-cyan-400"
           />
         </label>
+
+        {appState.settings.adaptiveMode && (
+          <div className="pt-2 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <div className="text-sm font-medium text-white">Questions Per Level Check</div>
+              <div className="text-xs text-slate-400">
+                How many questions before difficulty can change
+              </div>
+            </div>
+            <select
+              value={appState.settings.adaptiveStep || 5}
+              onChange={(e) => updateSettings({ adaptiveStep: Number(e.target.value) })}
+              className="rounded-lg bg-slate-900 border border-white/15 px-3 py-1.5 text-sm text-white"
+            >
+              {[2, 3, 4, 5, 7, 10].map((n) => (
+                <option key={n} value={n}>
+                  Every {n} questions
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
 
         <label className="flex items-center justify-between cursor-pointer">
           <div>

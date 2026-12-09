@@ -16,6 +16,7 @@ export function useGameSession({
 }) {
   const { appState, completeSession } = useApp();
   const adaptiveMode = appState.settings.adaptiveMode;
+  const adaptiveStep = appState.settings.adaptiveStep || 5;
   const timerEnabled = appState.settings.timerEnabled;
   const initialDifficulty = adaptiveMode
     ? 'Easy'
@@ -116,9 +117,9 @@ export function useGameSession({
         timedOut,
       });
 
-      // Adaptive difficulty check every 5 questions
-      if (adaptiveMode && updatedResults.length % 5 === 0) {
-        const recentWindow = updatedResults.slice(-5);
+      // Adaptive difficulty check every N questions
+      if (adaptiveMode && updatedResults.length % adaptiveStep === 0) {
+        const recentWindow = updatedResults.slice(-adaptiveStep);
         const evalResult = evaluateAdaptiveDifficulty(difficulty, recentWindow);
         if (evalResult.changed) {
           setDifficulty(evalResult.nextDifficulty);

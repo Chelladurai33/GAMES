@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
+import { getScoreBadge } from '../utils/constants';
 import { sound } from '../utils/sound';
 
 const NAV_ITEMS = [
@@ -31,6 +32,8 @@ export default function Layout() {
   const soundEnabled = appState.settings.soundEnabled;
   const displayName = appState.profile.displayName || 'Aspirant';
   const streak = appState.dailyStreak.count || 0;
+  const totalScore = (appState.history || []).reduce((sum, h) => sum + (h.score || 0), 0);
+  const badge = getScoreBadge(totalScore);
 
   const SidebarContent = () => (
     <div className="flex h-full flex-col justify-between p-4">
@@ -84,9 +87,14 @@ export default function Layout() {
               </div>
               <div className="min-w-0">
                 <p className="truncate text-sm font-semibold text-white">{displayName}</p>
-                <p className="flex items-center gap-1 text-xs text-amber-400">
-                  <Flame className="h-3.5 w-3.5" />
-                  <span>{streak} day streak</span>
+                <span
+                  className={`inline-block mt-0.5 rounded-full border px-2 py-0.5 text-[10px] font-semibold ${badge.color}`}
+                >
+                  {badge.title}
+                </span>
+                <p className="flex items-center gap-1 text-[11px] text-amber-400 mt-1">
+                  <Flame className="h-3 w-3" />
+                  <span>{streak}d streak • {totalScore} pts</span>
                 </p>
               </div>
             </div>
