@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Play } from 'lucide-react';
-import { GAMES } from '../utils/constants';
+import { Play, Trophy } from 'lucide-react';
+import { GAMES, getScoreBadge } from '../utils/constants';
 import { useApp } from '../context/AppContext';
 import { sound } from '../utils/sound';
 import GamePreviewIcon from '../components/GamePreviewIcon';
 
 export default function AllGames() {
   const { appState } = useApp();
+  const totalScore = (appState.history || []).reduce((sum, h) => sum + (h.score || 0), 0);
+  const badge = getScoreBadge(totalScore);
 
   return (
     <div className="space-y-8 max-w-5xl mx-auto">
@@ -18,6 +20,18 @@ export default function AllGames() {
         <p className="text-sm text-slate-400">
           Select a challenge below to train your speed, memory, and logical reasoning.
         </p>
+        <div className="pt-2 flex flex-wrap items-center justify-center gap-2.5">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/5 border border-cyan-500/30 px-4 py-1.5 text-xs font-semibold text-white">
+            <Trophy className="h-3.5 w-3.5 text-amber-400" />
+            <span>Total Score:</span>
+            <span className="font-mono-num text-cyan-300">{totalScore}</span>
+          </div>
+          <span
+            className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-semibold ${badge.color}`}
+          >
+            {badge.title}
+          </span>
+        </div>
       </div>
 
       {/* Clean Centered Game Cards */}
