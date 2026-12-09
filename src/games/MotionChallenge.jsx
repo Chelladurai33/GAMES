@@ -150,20 +150,27 @@ export default function MotionChallenge() {
                 type="button"
                 onClick={() => handleCellClick(r, c)}
                 disabled={isObs || session.feedback !== null}
-                className={`h-13 w-13 sm:h-15 sm:w-15 rounded-xl border flex items-center justify-center transition ${
-                  isObs
-                    ? 'bg-amber-900/90 border-amber-700 cursor-not-allowed text-amber-200 font-extrabold text-xl shadow-inner'
-                    : isSelected
+                className={`h-13 w-13 sm:h-15 sm:w-15 rounded-xl border flex items-center justify-center transition ${isObs
+                  ? 'bg-amber-900/90 border-amber-700 cursor-not-allowed text-amber-200 font-extrabold text-xl shadow-inner'
+                  : isSelected
                     ? 'ring-2 ring-cyan-400 border-cyan-400 bg-white/10'
                     : 'bg-white/5 border-white/10 hover:border-cyan-400/40'
-                }`}
+                  }`}
                 style={blk ? { backgroundColor: blk.color, borderColor: 'rgba(255,255,255,0.3)' } : undefined}
               >
                 {isObs && '✕'}
-                {isHole && !isBall && (
-                  <span className="h-8 w-8 rounded-full bg-black border-2 border-slate-600 shadow-inner" />
+                {isHole && (
+                  <span
+                    className={`h-8 w-8 rounded-full bg-black border-2 border-slate-500 shadow-inner flex items-center justify-center ${
+                      isBall ? 'ring-2 ring-emerald-400' : ''
+                    }`}
+                  >
+                    {isBall && (
+                      <span className="h-6 w-6 rounded-full bg-amber-400 shadow-lg shadow-amber-400/40 border-2 border-amber-200" />
+                    )}
+                  </span>
                 )}
-                {isBall && (
+                {isBall && !isHole && (
                   <span className="h-8 w-8 rounded-full bg-amber-400 shadow-lg shadow-amber-400/40 border-2 border-amber-200" />
                 )}
               </button>

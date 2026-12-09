@@ -25,7 +25,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Layout() {
-  const { appState, toggleSound } = useApp();
+  const { appState, toggleSound, badgePromotion, clearBadgePromotion } = useApp();
   const [mobileOpen, setMobileOpen] = useState(false);
   const location = useLocation();
 
@@ -186,6 +186,40 @@ export default function Layout() {
 
         {/* Main Content */}
         <main className="flex-1 p-4 sm:p-6 w-full">
+          <AnimatePresence>
+            {badgePromotion && (
+              <motion.div
+                initial={{ opacity: 0, y: -20, scale: 0.95 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -15, scale: 0.95 }}
+                className="mb-5 glass-card rounded-2xl p-4 sm:p-5 border border-amber-400/50 bg-gradient-to-r from-amber-500/15 via-purple-500/15 to-cyan-500/15 flex flex-col sm:flex-row items-center justify-between gap-4 shadow-lg shadow-amber-500/15"
+              >
+                <div className="flex items-center gap-3">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-slate-950 shadow-md">
+                    <Sparkles className="h-6 w-6" />
+                  </div>
+                  <div>
+                    <div className="font-display text-base sm:text-lg font-bold text-white">
+                      Congratulations! Rank Up!
+                    </div>
+                    <p className="text-xs sm:text-sm text-slate-200">
+                      You&apos;ve been promoted from{' '}
+                      <span className="font-semibold text-slate-300">{badgePromotion.from.title}</span>{' '}
+                      to{' '}
+                      <span className="font-bold text-amber-300">{badgePromotion.to.title}</span>{' '}
+                      ({badgePromotion.totalScore} total pts)!
+                    </p>
+                  </div>
+                </div>
+                <button
+                  onClick={clearBadgePromotion}
+                  className="shrink-0 rounded-xl bg-white/15 hover:bg-white/25 px-4 py-2 text-xs font-semibold text-white transition"
+                >
+                  Awesome!
+                </button>
+              </motion.div>
+            )}
+          </AnimatePresence>
           <AnimatePresence mode="wait">
             <motion.div
               key={location.pathname}
