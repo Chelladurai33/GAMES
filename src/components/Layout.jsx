@@ -18,6 +18,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useApp } from '../context/AppContext';
 import { getScoreBadge } from '../utils/constants';
 import { sound } from '../utils/sound';
+import ConfettiBlast from './ConfettiBlast';
 
 const NAV_ITEMS = [
   { to: '/', label: 'Play Games', icon: Gamepad2 },
@@ -186,6 +187,7 @@ export default function Layout() {
 
         {/* Main Content */}
         <main className="flex-1 p-4 sm:p-6 w-full">
+          {badgePromotion && <ConfettiBlast />}
           <AnimatePresence>
             {badgePromotion && (
               <motion.div

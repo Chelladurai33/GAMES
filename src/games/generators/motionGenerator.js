@@ -67,11 +67,11 @@ function getShortestPath(rows, cols, start, goal, blockedSet) {
 
 export function generateMotionPuzzle(difficulty) {
   const cfg = {
-    Easy: { rows: 5, cols: 3, obstacles: 4, blocks: 2 },
-    Medium: { rows: 5, cols: 4, obstacles: 6, blocks: 3 },
-    Hard: { rows: 5, cols: 5, obstacles: 8, blocks: 4 },
-    Expert: { rows: 6, cols: 5, obstacles: 10, blocks: 5 },
-  }[difficulty] || { rows: 5, cols: 3, obstacles: 4, blocks: 2 };
+    Easy: { rows: 5, cols: 4, obstacles: 6, blocks: 3 },
+    Medium: { rows: 5, cols: 5, obstacles: 9, blocks: 4 },
+    Hard: { rows: 6, cols: 5, obstacles: 12, blocks: 5 },
+    Expert: { rows: 6, cols: 6, obstacles: 15, blocks: 6 },
+  }[difficulty] || { rows: 5, cols: 4, obstacles: 6, blocks: 3 };
 
   const { rows, cols, obstacles: obsTarget, blocks: blockTarget } = cfg;
   const blockColors = ['#38bdf8', '#a855f7', '#10b981', '#f43f5e', '#f59e0b'];
